@@ -3,6 +3,11 @@ import Layout from "@theme/Layout";
 
 const guides = [
   {
+    title: "Enterprise Architecture",
+    description: "Org strategy, governance, security, integrations, and scale.",
+    to: "/docs/architecture",
+  },
+  {
     title: "Apex",
     description: "Governor limits, bulkification, triggers, and async Apex.",
     to: "/docs/apex",

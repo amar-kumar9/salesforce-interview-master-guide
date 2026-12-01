@@ -34,6 +34,32 @@ override missing object or field permissions.
 - Use dedicated, least-privilege integration identities and protect their
   credentials and tokens.
 
+### SSO and OAuth
+
+Choose the authentication mechanism based on who is acting and how access is
+used:
+
+- **Human browser access to the CRM:** use the organization's identity
+  provider and SSO where appropriate. SSO simplifies sign-in but does not
+  itself define authorization to records or APIs.
+- **A native or public client acting for a user:** use a supported OAuth
+  authorization-code flow with PKCE. Keep tokens out of URLs and protect token
+  storage on the client.
+- **A confidential web application:** use an authorization-code flow with a
+  server-side token exchange and securely managed client credentials.
+- **A service-to-service integration:** use a supported machine-to-machine
+  flow with a dedicated, least-privilege integration identity. Where a
+  certificate-based assertion is required, securely rotate and protect the
+  private key.
+- **An external process acting in a specific user's context:** select a
+  supported delegated or assertion-based flow only when that user context is
+  required and can be governed.
+
+Grant types and setup vary by application and platform configuration. Prefer
+current, supported flows; avoid legacy username/password and implicit flows for
+new integrations. Use managed credential features rather than placing client
+secrets, private keys, or refresh tokens in source code.
+
 ## Object permissions
 
 Object permissions determine whether a user can create, read, edit, or delete

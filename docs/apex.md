@@ -105,10 +105,29 @@ Typical patterns:
 - **Event-driven:** publish an event such as an order-created notification.
 - **Remote call-in:** an external system calls Salesforce APIs to update data.
 
-For an SAP integration, first agree which system owns each data domain and
+For an ERP integration, first agree which system owns each data domain and
 whether the use case is synchronous or asynchronous. Then choose a supported
 middleware or direct API pattern, define retries and reconciliation, and
 consider entities such as accounts, products, inventory, orders, and invoices.
+
+### Designing and operating integrations
+
+- Prefer standard REST, SOAP, composite, or bulk APIs before building a
+  custom Apex REST contract. Use a custom endpoint when it encapsulates a
+  business operation or contract that standard APIs do not provide.
+- When another system needs to call Salesforce, define the API contract,
+  authentication, authorization, versioning, and per-client capacity.
+- When Apex must call an external service, use a Named Credential for endpoint
+  and authentication management. External Services can expose supported,
+  schema-described APIs as declarative actions.
+- Do not perform network callouts directly in trigger execution. Enqueue
+  suitable asynchronous work or publish an event, and design for eventual
+  completion.
+- Make requests safe to retry. Track correlation identifiers, persist useful
+  error state, apply bounded backoff where appropriate, and provide a way to
+  reconcile failed or ambiguous outcomes.
+- Test successful responses, timeouts, non-success status codes, malformed
+  payloads, duplicate delivery, and authorization failures.
 
 ## Security and data scale
 

@@ -99,11 +99,49 @@ recovery before choosing a technology.
 - Use middleware when orchestration, transformation, routing, or centralized
   monitoring justify the additional platform.
 
-An SAP integration might use MuleSoft, Boomi, SAP Integration Suite, direct
-REST/SOAP APIs, or Salesforce events. The choice depends on existing standards
-and requirements, not on a single universally correct connector. Define
-idempotency, retries, dead-letter or exception handling, reconciliation, and
-ownership for data such as products, inventory, orders, and invoices.
+For example, connecting a CRM to an ERP may use an existing integration
+platform, direct APIs, or events. Choose based on organizational standards and
+requirements, not a single universally correct connector. Define idempotency,
+retries, exception handling, reconciliation, and ownership for shared data
+such as products, inventory, orders, and invoices.
+
+### Integration pattern selection
+
+| Pattern | Use when | Key trade-offs |
+| --- | --- | --- |
+| **Synchronous request/reply** | The user needs an immediate result, such as a shipping estimate or eligibility check | Simple interaction, but couples availability and latency; set timeouts and handle failures explicitly. |
+| **Asynchronous fire-and-forget** | Work can complete later, such as notifying another system of a change | Decouples response time, but requires durable delivery strategy, retries, idempotency, and status visibility. |
+| **Remote call-in** | Another system initiates a change in the CRM | Choose REST, SOAP, composite, or bulk APIs for the contract and volume; enforce authentication, authorization, and API capacity. |
+| **Event-driven** | Multiple consumers need to react to a business event or data change | Reduces point-to-point coupling; consumers must handle duplicates, replay limits, ordering assumptions, and eventual consistency. |
+| **Batch replication** | Large datasets can be synchronized periodically for analytics or operational use | Efficient for volume, but data is stale between runs and reconciliation is essential. |
+| **Data virtualization** | Users need read access to external data without copying it into the CRM | Avoids replicated storage, but introduces runtime latency and may limit querying, reporting, or write operations. |
+| **External service invocation** | A declarative process should call a schema-described external API | Reduces custom code, but requires stable schemas, secure credentials, and explicit error handling. |
+| **Event-driven UI refresh** | An open user interface should reflect changes made elsewhere | Improves freshness without polling; handle subscription lifecycle, missed events, and refresh volume. |
+
+Pick the least complex pattern that meets latency, availability, volume, and
+consistency needs. For interfaces, distinguish **exposing** an API (other
+systems call the CRM) from **consuming** one (the CRM calls an external
+service).
+
+### API and operational guardrails
+
+- Prefer standard platform APIs when they satisfy the contract. Build a custom
+  REST endpoint only when it provides a needed domain operation, validation, or
+  response shape that standard APIs do not.
+- Use an API-led separation where useful: system interfaces expose stable
+  capabilities, process interfaces orchestrate business operations, and
+  experience interfaces tailor data for a channel. These are design boundaries,
+  not a requirement to create three services for every integration.
+- Store endpoint and authentication configuration in managed credentials;
+  never hard-code secrets or environment-specific URLs.
+- Version public contracts and define request/response schemas, error formats,
+  timeouts, and compatibility expectations.
+- Make retried operations idempotent. Use bounded retries with backoff,
+  observability, and a reconciliation or dead-letter process for exhausted
+  failures.
+- Monitor API consumption, event delivery, latency, failures, and data drift.
+  Test authentication, permissions, timeouts, duplicate delivery, and partial
+  failure before production.
 
 ## Large data volumes and record locking
 

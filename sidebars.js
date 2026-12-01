@@ -3,6 +3,7 @@ module.exports = {
     "intro",
     "architecture",
     "security",
+    "service-cloud",
     "apex",
     "lwc",
     "agentforce",

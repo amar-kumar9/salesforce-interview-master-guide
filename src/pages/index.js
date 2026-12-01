@@ -13,6 +13,11 @@ const guides = [
     to: "/docs/security",
   },
   {
+    title: "Service Cloud",
+    description: "Voice, entitlements, milestones, service contracts, and Knowledge.",
+    to: "/docs/service-cloud",
+  },
+  {
     title: "Apex",
     description: "Governor limits, bulkification, triggers, and async Apex.",
     to: "/docs/apex",

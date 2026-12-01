@@ -80,6 +80,9 @@ Also design object and field permissions, record access, integration identity,
 and data classification. The right answer explains both who can access data and
 how access is reviewed and tested.
 
+For a layer-by-layer model and implementation scenarios, see the
+[Salesforce Security Models guide](./security.md).
+
 ## Integration architecture
 
 For any integration, identify system-of-record ownership, direction of data

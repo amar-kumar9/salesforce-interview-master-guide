@@ -1,3 +1,10 @@
 module.exports = {
-  tutorialSidebar: ["intro", "architecture", "apex", "lwc", "agentforce"],
+  tutorialSidebar: [
+    "intro",
+    "architecture",
+    "security",
+    "apex",
+    "lwc",
+    "agentforce",
+  ],
 };

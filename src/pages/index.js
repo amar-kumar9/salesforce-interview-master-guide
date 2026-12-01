@@ -8,6 +8,11 @@ const guides = [
     to: "/docs/architecture",
   },
   {
+    title: "Salesforce Security",
+    description: "Identity, object and field permissions, sharing, and secure Apex.",
+    to: "/docs/security",
+  },
+  {
     title: "Apex",
     description: "Governor limits, bulkification, triggers, and async Apex.",
     to: "/docs/apex",
